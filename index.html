@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Museo de Caritas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .carita-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .carita-card:hover {
+      transform: scale(1.05);
+    }
+    .carita {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .detalle {
+      display: none;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #222;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Museo de Caritas</h1>
+  <p>Hacé clic en una carita para ver su sala exclusiva</p>
+</header>
+
+<main>
+  <section class="galeria">
+    <div class="carita-card" onclick="mostrar('v')">
+      <div class="carita">:v</div>
+      <p>La Clásica</p>
+    </div>
+
+    <div class="carita-card" onclick="mostrar('invertida')">
+      <div class="carita">v:</div>
+      <p>La Invertida</p>
+    </div>
+
+    <div class="carita-card" onclick="mostrar('abstracta')">
+      <div class="carita">-_(ü)_-</div>
+      <p>Arte Abstracto</p>
+    </div>
+
+    <div class="carita-card" onclick="mostrar('final')">
+      <div class="carita">--__(!¡Ü¡!)__--</div>
+      <p>Forma Final</p>
+    </div>
+  </section>
+
+  <!-- SALAS INDIVIDUALES -->
+  <section id="v" class="detalle">
+    <h2>:v – La Clásica</h2>
+    <p><strong>Cómo se hace:</strong></p>
+    <pre>:v</pre>
+    <p>Se usa para ironía, humor o descanso mental.</p>
+    <button onclick="volver()">Volver a la galería</button>
+  </section>
+
+  <section id="invertida" class="detalle">
+    <h2>v: – La Invertida</h2>
+    <p><strong>Cómo se hace:</strong></p>
+    <pre>v:</pre>
+    <p>Representa confusión o rebeldía emoticonera.</p>
+    <button onclick="volver()">Volver a la galería</button>
+  </section>
+
+  <section id="abstracta" class="detalle">
+    <h2>-_(ü)_- – Arte Abstracto</h2>
+    <p><strong>Cómo se hace:</strong></p>
+    <pre>-_(ü)_-</pre>
+    <p>No tiene emoción definida. Es arte.</p>
+    <button onclick="volver()">Volver a la galería</button>
+  </section>
+
+  <section id="final" class="detalle">
+    <h2>--__(!¡Ü¡!)__-- – Forma Final</h2>
+    <p><strong>Cómo se hace:</strong></p>
+    <pre>--__(!¡Ü¡!)__--</pre>
+    <p>Solo aparece en estados avanzados de expresión.</p>
+    <button onclick="volver()">Volver a la galería</button>
+  </section>
+</main>
+
+<footer>
+  <p>Museo de Caritas © 2025</p>
+</footer>
+
+<script>
+  function mostrar(id) {
+    document.querySelector('.galeria').style.display = 'none';
+    document.querySelectorAll('.detalle').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function volver() {
+    document.querySelectorAll('.detalle').forEach(s => s.style.display = 'none');
+    document.querySelector('.galeria').style.display = 'grid';
+  }
+</script>
+
+</body>
+</html>
